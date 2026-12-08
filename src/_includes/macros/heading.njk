@@ -1,0 +1,4 @@
+{#- 部分リンクで貼れるよう，見出しに id とアンカーを付ける -#}
+{% macro heading(level, id, text, t, class="") -%}
+<h{{ level }} id="{{ id }}" class="{{ class }}"><a class="anchor" href="#{{ id }}" aria-label="{{ t.anchorLabel }}">#</a>{{ text }}</h{{ level }}>
+{%- endmacro %}

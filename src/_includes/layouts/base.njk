@@ -1,0 +1,60 @@
+{%- set t = i18n[lang] -%}
+{%- set pageTitle = title or t.title -%}
+{%- set pageDescription = description or t.description -%}
+<!DOCTYPE html>
+<html lang="{{ t.htmlLang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDescription }}">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="{{ page.url | absoluteUrl }}">
+  {%- for l in site.languages | availableLanguages %}
+  <link rel="alternate" hreflang="{{ l.code }}" href="{{ l.path | absoluteUrl }}">
+  {%- endfor %}
+  {%- for l in site.languages | availableLanguages %}{% if l.code == site.defaultLanguage %}
+  <link rel="alternate" hreflang="x-default" href="{{ l.path | absoluteUrl }}">
+  {%- endif %}{% endfor %}
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ pageDescription }}">
+  <meta property="og:url" content="{{ page.url | absoluteUrl }}">
+  <meta property="og:image" content="{{ t.ogImage | absoluteUrl }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ t.ogImageAlt }}">
+  <meta property="og:locale" content="{{ t.ogLocale }}">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="{{ '/assets/favicon.svg' | url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | url }}">
+  {%- block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">{{ t.skipToContent }}</a>
+  {{ content | safe }}
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <nav aria-labelledby="footer-related">
+        <h2 id="footer-related" class="site-footer__heading">{{ t.footer.related }}</h2>
+        <ul class="site-footer__list">
+          {%- for s in site.relatedSites %}
+          <li><a href="{{ s.url }}">{{ s.name }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-language">
+        <h2 id="footer-language" class="site-footer__heading">{{ t.footer.language }}</h2>
+        <ul class="site-footer__list">
+          {%- for l in site.languages | availableLanguages %}
+          <li>{% if l.code == lang %}<span aria-current="page">{{ l.label }}</span>{% else %}<a href="{{ l.path | url }}" hreflang="{{ l.code }}" lang="{{ l.code }}">{{ l.label }}</a>{% endif %}</li>
+          {%- endfor %}
+        </ul>
+      </nav>
+      <p class="site-footer__source"><a href="{{ site.repository }}">{{ t.footer.source }}</a></p>
+    </div>
+  </footer>
+</body>
+</html>

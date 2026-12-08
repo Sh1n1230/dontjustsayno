@@ -1,0 +1,65 @@
+{
+  "scenes": [
+    {
+      "id": "async-chat",
+      "name": "非同期チャット",
+      "channel": "冬旅行の相談",
+      "characters": {
+        "A": { "name": "A", "color": "1" },
+        "B": { "name": "B", "color": "2" },
+        "C": { "name": "C", "color": "3" }
+      },
+      "bad": {
+        "timeline": [
+          { "type": "date", "text": "1月14日（水）" },
+          { "type": "message", "time": "21:32", "speaker": "A", "text": "宿いくつか見比べたけど、ここが一番よさそう" },
+          { "type": "message", "time": "21:32", "speaker": "A", "attachment": { "title": "一棟貸しの古民家", "description": "4人で1泊28,000円" } },
+          { "type": "message", "time": "21:33", "speaker": "A", "text": "キッチンあるから夜は鍋できる" },
+          { "type": "date", "text": "1月15日（木）" },
+          { "type": "message", "time": "12:47", "speaker": "C", "text": "え、めっちゃいい" },
+          { "type": "message", "time": "18:20", "speaker": "B", "text": "ここ駅から徒歩25分じゃない？" },
+          { "type": "message", "time": "18:21", "speaker": "B", "text": "冬だし荷物あるときつくない？" },
+          { "type": "message", "time": "18:35", "speaker": "C", "text": "あー" },
+          { "type": "message", "time": "18:35", "speaker": "C", "text": "たしかに" },
+          { "type": "date", "text": "1月16日（金）" },
+          { "type": "message", "time": "00:12", "speaker": "A", "text": "じゃあもう一回探してみるわ" },
+          { "type": "direction", "text": "3日後，宿はまだ決まっていない" }
+        ],
+        "commentary": {
+          "paragraphs": [
+            "B の指摘は正しい．悪気もありません．議論としては80点です．",
+            "でも，案を出したのは A だけ．何時間もかけて比べた結果が，2行の指摘でゼロに戻ります．指摘が正しいほど周りも同調して，提案だけが消え，代わりの案は何も残りません．",
+            "文字だけのやり取りでは表情も声色も伝わらず，同じ指摘でも対面より強く響きます．そして非同期チャットでは，1往復ごとに半日〜1日かかります．"
+          ]
+        }
+      },
+      "good": {
+        "timeline": [
+          { "type": "date", "text": "1月14日（水）" },
+          { "type": "message", "time": "21:32", "speaker": "A", "text": "宿いくつか見比べたけど、ここが一番よさそう" },
+          { "type": "message", "time": "21:32", "speaker": "A", "attachment": { "title": "一棟貸しの古民家", "description": "4人で1泊28,000円" } },
+          { "type": "message", "time": "21:33", "speaker": "A", "text": "キッチンあるから夜は鍋できる" },
+          { "type": "date", "text": "1月15日（木）" },
+          { "type": "message", "time": "12:47", "speaker": "C", "text": "え、めっちゃいい" },
+          { "type": "message", "time": "18:20", "speaker": "B", "text": "比較ありがと！ここ駅から徒歩25分なのだけ気になった、冬で荷物あるときつそう" },
+          { "type": "message", "time": "18:27", "speaker": "B", "attachment": { "title": "駅から徒歩6分のコテージ", "description": "4人で1泊31,000円" } },
+          { "type": "message", "time": "18:27", "speaker": "B", "text": "ちょっと高いけど、ここもキッチン付きだった。鍋はこっちでもできそう" },
+          { "type": "message", "time": "18:35", "speaker": "C", "text": "あ、こっちいいかも" },
+          { "type": "date", "text": "1月16日（金）" },
+          { "type": "message", "time": "00:12", "speaker": "A", "text": "駅近でキッチンあるならこっちだね、予約しとく👍", "reactions": [{ "emoji": "🙌", "by": ["B", "C"] }] }
+        ],
+        "commentary": {
+          "paragraphs": [
+            "残りの20点は，代わりの案をひとつ添えること．それだけで，指摘は「否定」ではなく「前進」になります．Good の B がしているのは3つだけです．"
+          ],
+          "points": [
+            { "title": "相手の手間を受け取る", "example": "「比較ありがと！」" },
+            { "title": "何が気になるかを具体的に書く", "example": "「徒歩25分」" },
+            { "title": "相手が大事にしていたものを残した案を出す", "example": "キッチンで鍋ができる別の宿" }
+          ],
+          "closing": "完璧な代替案である必要はありません．"
+        }
+      }
+    }
+  ]
+}

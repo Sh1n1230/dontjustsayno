@@ -1,0 +1,65 @@
+---
+layout: layouts/base.njk
+lang: ja
+permalink: /ja/
+---
+{%- from "macros/chat.njk" import chat, commentary -%}
+{%- from "macros/heading.njk" import heading -%}
+{%- set t = i18n[lang] -%}
+<header class="hero">
+  <p class="hero__eyebrow" lang="en">Don’t just say no.</p>
+  <h1 class="hero__title">否定するなら，<br><span class="hero__mark">代替案もひとつ</span>．</h1>
+  <p class="hero__lead">懸念を伝えるのは大切なこと．<br>ひとこと案を添えるだけで，それは「対話」になります．</p>
+</header>
+
+<main id="main">
+  {%- for scene in conversations[lang].scenes %}
+  {#- 最初の場面は短いアンカー（#bad / #good）にする．場面が増えたら 2つ目以降は場面 ID を前に付ける -#}
+  {%- set prefix = "" if loop.first else scene.id + "-" %}
+  <section class="example example--bad" aria-labelledby="{{ prefix }}bad">
+    {{ heading(2, prefix + "bad", t.bad, t, "example__label") }}
+    <div class="example__grid">
+      {{ chat(scene, scene.bad.timeline, t, "bad") }}
+      {{ commentary(scene.bad.commentary) }}
+    </div>
+  </section>
+  <section class="example example--good" aria-labelledby="{{ prefix }}good">
+    {{ heading(2, prefix + "good", t.good, t, "example__label") }}
+    <div class="example__grid">
+      {{ chat(scene, scene.good.timeline, t, "good") }}
+      {{ commentary(scene.good.commentary) }}
+    </div>
+  </section>
+  {%- endfor %}
+
+  <div class="notes">
+    <section class="note" aria-labelledby="no-idea">
+      {{ heading(2, "no-idea", "案が思いつかないときは", t) }}
+      <ul>
+        <li>「何が」「なぜ」気になるのかを，具体的に書くだけでも十分です．</li>
+        <li>判断の基準を示してみる：「駅から10分以内なら、どこでも大丈夫」</li>
+        <li>「一緒に考えたい」と，そのまま伝えてみる．</li>
+        <li>やり取りがこじれてきたら，「5分だけ通話しませんか？」</li>
+      </ul>
+    </section>
+
+    <section class="note note--stop" aria-labelledby="exceptions">
+      {{ heading(2, "exceptions", "理由を問わず止めてよいとき", t) }}
+      <p>セキュリティ，法律，安全に関わる問題は，代替案がなくても，まず止めてください．</p>
+    </section>
+
+    <section class="note note--receiver" aria-labelledby="if-you-receive">
+      <p class="note__tag">受け取る側の方へ</p>
+      {{ heading(2, "if-you-receive", "代替案のない否定を受けたら", t) }}
+      <ul>
+        <li>「どのあたりが一番気になりますか？」と，懸念をひとつに絞ってもらう．</li>
+        <li>「〇〇さんならどうしますか？」と，案を聞いてみる．</li>
+        <li>こちらから案を出しても「うん、でも」が何度も続く場合は，案を出し続けるより，相手の案を待つ方が早く進むこともあります．</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="closing" aria-labelledby="closing">
+    {{ heading(2, "closing", "反対するなら，次の一手も一緒に．", t, "closing__text") }}
+  </section>
+</main>

@@ -1,0 +1,63 @@
+{#-
+  会話表示の共通マクロ．
+  timeline の要素: date（日付の区切り）/ message（発言）/ direction（ト書き）
+  同じ発言者が続く発言は名前とアイコンを省いて連投として表示する．
+-#}
+{% macro chat(scene, timeline, t, variant) -%}
+<div class="chat chat--{{ variant }}">
+  <div class="chat__bar"><span class="chat__channel">{{ scene.channel }}</span><span class="chat__scene">{{ t.sceneLabel }}：{{ scene.name }}</span></div>
+  <ol class="chat__log">
+    {%- for item in timeline %}
+    {%- set prev = timeline[loop.index0 - 1] if loop.index0 > 0 else null %}
+    {%- if item.type == "date" %}
+    <li class="chat__date"><span>{{ item.text }}</span></li>
+    {%- elif item.type == "direction" %}
+    <li class="chat__direction">{{ item.text }}</li>
+    {%- elif item.type == "message" %}
+    {%- set person = scene.characters[item.speaker] %}
+    {%- set continued = prev and prev.type == "message" and prev.speaker == item.speaker %}
+    <li class="msg msg--c{{ person.color }}{% if continued %} msg--continued{% endif %}">
+      {%- if not continued %}
+      <span class="msg__avatar" aria-hidden="true">{{ person.name }}</span>
+      <div class="msg__head"><span class="msg__name">{{ person.name }}</span><time class="msg__time">{{ item.time }}</time></div>
+      {%- else %}
+      <time class="msg__time msg__time--side">{{ item.time }}</time>
+      {%- endif %}
+      <div class="msg__body">
+        {%- if item.text %}<p class="msg__bubble">{{ item.text }}</p>{% endif %}
+        {%- if item.attachment %}
+        <div class="msg__card" role="group" aria-label="{{ t.attachmentLabel }}">
+          <span class="msg__card-icon" aria-hidden="true">🔗</span>
+          <span class="msg__card-text"><span class="msg__card-title">{{ item.attachment.title }}</span><span class="msg__card-desc">{{ item.attachment.description }}</span></span>
+        </div>
+        {%- endif %}
+        {%- if item.reactions %}
+        <ul class="msg__reactions">
+          {%- for r in item.reactions %}
+          <li class="reaction" title="{{ t.reactionBy }}：{{ r.by | join(', ') }}"><span aria-hidden="true">{{ r.emoji }}</span><span class="reaction__count">{{ r.by | length }}</span><span class="visually-hidden">（{{ r.by | join(', ') }}）</span></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+      </div>
+    </li>
+    {%- endif %}
+    {%- endfor %}
+  </ol>
+</div>
+{%- endmacro %}
+
+{% macro commentary(c) -%}
+<div class="commentary">
+  {%- for p in c.paragraphs %}
+  <p>{{ p }}</p>
+  {%- endfor %}
+  {%- if c.points %}
+  <ol class="points">
+    {%- for pt in c.points %}
+    <li><span class="points__title">{{ pt.title }}</span><span class="points__example">{{ pt.example }}</span></li>
+    {%- endfor %}
+  </ol>
+  {%- endif %}
+  {%- if c.closing %}<p class="commentary__closing">{{ c.closing }}</p>{% endif %}
+</div>
+{%- endmacro %}

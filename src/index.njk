@@ -1,0 +1,28 @@
+---
+permalink: /
+---
+{#-
+  英語版ができるまで，ルートは既定言語（site.defaultLanguage）へ誘導する．
+  言語の自動振り分けはしない．英語版ができたらこのファイルを英語版の本体に置き換える．
+-#}
+{%- set target = (site.languages | availableLanguages)[0] -%}
+{%- for l in site.languages | availableLanguages %}{% if l.code == site.defaultLanguage %}{% set target = l %}{% endif %}{% endfor -%}
+{%- set t = i18n[target.code] -%}
+<!DOCTYPE html>
+<html lang="{{ t.htmlLang }}">
+<head>
+  <meta charset="utf-8">
+  <title>{{ t.title }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="{{ target.path | absoluteUrl }}">
+  <meta http-equiv="refresh" content="0; url={{ target.path | url }}">
+  <meta property="og:title" content="{{ t.title }}">
+  <meta property="og:description" content="{{ t.description }}">
+  <meta property="og:url" content="{{ target.path | absoluteUrl }}">
+  <meta property="og:image" content="{{ t.ogImage | absoluteUrl }}">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <p>{{ t.redirect.notice }} <a href="{{ target.path | url }}">{{ t.redirect.link }}</a></p>
+</body>
+</html>

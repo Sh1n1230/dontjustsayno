@@ -1,0 +1,24 @@
+{
+  "htmlLang": "ja",
+  "title": "否定するなら，代替案もひとつ．",
+  "description": "懸念を伝えるのは大切なこと．ひとこと案を添えるだけで，それは「対話」になります．",
+  "ogImage": "/assets/og/ja.png",
+  "ogImageAlt": "否定するなら，代替案もひとつ．",
+  "ogLocale": "ja_JP",
+  "skipToContent": "本文へ移動",
+  "anchorLabel": "この見出しへのリンク",
+  "bad": "Bad",
+  "good": "Good",
+  "sceneLabel": "場面",
+  "attachmentLabel": "リンク",
+  "reactionBy": "リアクションした人",
+  "footer": {
+    "related": "同じ系統のサイト",
+    "language": "言語",
+    "source": "ソースコード"
+  },
+  "redirect": {
+    "notice": "日本語版へ移動します．",
+    "link": "移動しない場合はこちら"
+  }
+}

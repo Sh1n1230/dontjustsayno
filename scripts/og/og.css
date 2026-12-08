@@ -1,0 +1,14 @@
+html, body { margin: 0; width: 1200px; height: 630px; }
+body {
+  background: #f6f3ee; color: #1f1d1a;
+  font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+.card { box-sizing: border-box; height: 100%; padding: 72px 88px; position: relative; }
+.eyebrow { margin: 0 0 18px; font-size: 26px; letter-spacing: .14em; text-transform: uppercase; color: #5f5a52; }
+h1 { margin: 0; position: relative; z-index: 1; font-family: "Hiragino Mincho ProN", "Noto Serif JP", serif; font-weight: 600; font-size: 92px; line-height: 1.28; }
+.mark { background: linear-gradient(transparent 62%, #f3d77a 62%, #f3d77a 92%, transparent 92%); }
+.lead { margin: 26px 0 0; font-size: 30px; color: #5f5a52; }
+.bubbles { position: absolute; right: 88px; bottom: 64px; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+.b { font-size: 24px; padding: 10px 22px; border-radius: 22px 22px 6px 22px; color: #fff; }
+.concern { background: #fff; color: #1f1d1a; border: 2px solid #e3ded5; }
+.yes { background: #2b7654; }
