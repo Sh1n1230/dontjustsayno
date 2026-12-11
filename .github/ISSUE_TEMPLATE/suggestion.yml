@@ -1,0 +1,22 @@
+name: 文章・会話例・機能の提案
+description: 言い回しの改善，新しい場面の会話例，翻訳，サイトの機能
+labels: [enhancement, needs-triage]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 種類
+      options:
+        - 本文・会話例の言い回し
+        - 新しい場面の会話例
+        - 翻訳
+        - サイトの機能・見た目
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 提案
+      description: 「否定するなら，代替案もひとつ」に沿って，いまの問題と代わりの案を両方書いてください．
+    validations:
+      required: true
